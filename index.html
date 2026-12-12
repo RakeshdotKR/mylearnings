@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>My Learning</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a1f44'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='46' font-family='sans-serif' font-weight='bold' fill='%23ffffff'%3EML%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --brand:#0a1f44; --brand-700:#102a57; --brand-600:#1a3d72; --brand-300:#6b8cc0;
+    --maroon:#7a1f2b; --maroon-dark:#5e1620; --maroon-soft:#f6ebed;
+    --ink:#1a1f2b; --paper:#ffffff; --canvas:#f5f6f9;
+    --muted:#5a6577; --line:#e2e5ed; --soft:#eef1f7;
+    --code-bg:#0c1830; --code-ink:#e6edf6;
+    --shadow:0 1px 3px rgba(10,31,68,.08),0 4px 16px rgba(10,31,68,.06);
+    --shadow-lg:0 4px 24px rgba(10,31,68,.14);
+    --radius:10px; --nav-w:300px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--canvas);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none !important}
+  button{font-family:inherit}
+
+  /* ---------- Login ---------- */
+  .login-screen{min-height:100vh;display:grid;place-items:center;padding:24px;
+    background:radial-gradient(1100px 560px at 18% -10%,#1a3d72 0%,var(--brand) 55%,#05122b 100%)}
+  .login-card{width:min(400px,100%);background:var(--paper);border-radius:16px;
+    padding:36px 30px 30px;box-shadow:0 18px 60px rgba(0,0,0,.4);text-align:center}
+  .mark{width:52px;height:52px;margin:0 auto 16px;border-radius:13px;
+    background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));
+    display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:.03em;color:#fff;
+    box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  .login-card h1{margin:0;font-size:23px;color:var(--brand);letter-spacing:-.01em}
+  .login-card .sub{margin:6px 0 20px;font-size:13.5px;color:var(--muted)}
+  .login-card label{display:block;text-align:left;font-size:12.5px;font-weight:700;
+    color:var(--brand-700);margin:14px 0 6px;letter-spacing:.03em}
+  .login-card input{width:100%;padding:11px 13px;border:1.5px solid var(--line);
+    border-radius:9px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+  .login-card input:focus{outline:none;border-color:var(--brand-300);box-shadow:0 0 0 3px rgba(107,140,192,.25)}
+  .btn-primary{width:100%;margin-top:22px;padding:12px;border:0;border-radius:9px;
+    background:var(--maroon);color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s}
+  .btn-primary:hover{background:var(--maroon-dark)}
+  .login-error{background:#fbeef1;color:#a63a52;border-left:4px solid #a63a52;
+    padding:9px 12px;border-radius:0 8px 8px 0;font-size:13.5px;text-align:left;margin-top:16px}
+
+  /* ---------- App layout ---------- */
+  .layout{display:grid;grid-template-columns:var(--nav-w) 1fr;max-width:1340px;margin:0 auto;
+    min-height:100vh;background:var(--paper);box-shadow:var(--shadow-lg)}
+
+  nav.toc{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--brand);color:#dce4f2;
+    font-size:13.5px;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:var(--brand-600) transparent}
+  nav.toc::-webkit-scrollbar{width:8px}
+  nav.toc::-webkit-scrollbar-thumb{background:var(--brand-600);border-radius:4px}
+  .nav-brand{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.12);
+    display:flex;gap:11px;align-items:center;position:sticky;top:0;background:var(--brand);z-index:2}
+  .nav-brand .mark{width:38px;height:38px;margin:0;font-size:15px;border-radius:10px;flex-shrink:0}
+  .nav-brand .tt{font-weight:700;font-size:14.5px;color:#fff;line-height:1.25}
+  .nav-brand .st{font-size:10.5px;color:#8fa6c9;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+  .nav-subject{padding:16px 20px 4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8fa6c9}
+  .nav-search{padding:8px 14px 4px}
+  .nav-search input{width:100%;padding:9px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.07);color:#eaf1fb;font-size:13px;font-family:inherit}
+  .nav-search input::placeholder{color:#7f95b8}
+  .nav-search input:focus{outline:none;border-color:var(--brand-300);background:rgba(255,255,255,.12)}
+  .toc-list{padding:8px 10px 6px;display:flex;flex-direction:column;gap:1px}
+  .navlink{display:block;padding:7px 11px;border-radius:7px;color:#c9d6ec;text-decoration:none;
+    line-height:1.45;border-left:2px solid transparent;transition:background .12s}
+  .navlink[hidden]{display:none !important}
+  .navlink:hover{background:rgba(255,255,255,.08);color:#fff}
+  .navlink.active{background:rgba(255,255,255,.13);color:#fff;border-left-color:#d9a0ab}
+  .navlink.lvl2{padding-left:26px;font-size:12.5px;color:#a9bcd9}
+  .nav-foot{margin-top:12px;padding:14px 20px 4px;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .nav-foot .who{font-size:12.5px;color:#8fa6c9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.28);color:#dce4f2;
+    padding:6px 13px;border-radius:7px;font-size:12.5px;cursor:pointer;flex-shrink:0;transition:background .15s}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+  main{min-width:0;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:15;display:flex;gap:14px;align-items:center;
+    padding:13px clamp(18px,4vw,44px);background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .topbar .field{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;
+    color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .topbar select{padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:14.5px;
+    font-family:inherit;background:#fff;color:var(--ink);font-weight:600;cursor:pointer;max-width:min(58vw,330px)}
+  .topbar select:focus{outline:none;border-color:var(--brand-300);box-shadow:0 0 0 3px rgba(107,140,192,.22)}
+  .hamburger{display:none;width:40px;height:40px;border:1.5px solid var(--line);border-radius:9px;
+    background:#fff;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:0}
+  .hamburger span{display:block;width:16px;height:2px;background:var(--brand-700);border-radius:2px}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(5,15,35,.55);z-index:44}
+  .scrim.show{display:block}
+
+  .wrap{padding:clamp(24px,4vw,52px) clamp(18px,4vw,44px) 130px;width:100%;max-width:980px}
+
+  /* ---------- States ---------- */
+  .welcome{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:44px 34px;box-shadow:var(--shadow);text-align:center}
+  .welcome h2{margin:0 0 8px;font-size:24px;color:var(--brand)}
+  .welcome p{margin:0;color:var(--muted);font-size:15.5px}
+  .welcome .kbd{background:var(--soft);border:1px solid var(--line);border-radius:6px;
+    padding:1px 8px;font-size:13.5px;font-weight:700;color:var(--brand-700)}
+  .state{padding:70px 24px;text-align:center;color:var(--muted);font-size:15.5px}
+  .state code{background:var(--soft);padding:2px 7px;border-radius:5px;font-size:.9em;color:var(--brand-700)}
+  .state.err{color:#a63a52}
+
+  /* ---------- Rendered markdown ---------- */
+  .content h1{font-size:clamp(28px,4vw,38px);line-height:1.25;color:var(--brand);
+    margin:0 0 14px;letter-spacing:-.015em;scroll-margin-top:90px}
+  .content h2{font-size:clamp(21px,2.6vw,27px);line-height:1.3;color:var(--brand);
+    margin:46px 0 14px;padding-top:36px;border-top:2px solid var(--line);scroll-margin-top:90px}
+  .content h3{font-size:18.5px;color:var(--brand-700);margin:32px 0 10px;
+    padding-left:13px;border-left:4px solid var(--maroon);scroll-margin-top:90px}
+  .content h4{font-size:16px;color:var(--brand-700);margin:24px 0 8px;scroll-margin-top:90px}
+  .content p{margin:13px 0}
+  .content a{color:#1769c4}
+  .content ul,.content ol{padding-left:26px;margin:13px 0}
+  .content li{margin:6px 0}
+  .content li input[type=checkbox]{margin-right:7px;accent-color:var(--maroon)}
+  .content blockquote{margin:18px 0;padding:13px 19px;background:var(--maroon-soft);
+    border-left:4px solid var(--maroon);border-radius:0 10px 10px 0;color:#3c2a2e}
+  .content blockquote p{margin:5px 0}
+  .content hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .content table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px;
+    display:block;overflow-x:auto}
+  .content th,.content td{border:1px solid var(--line);padding:9px 13px;text-align:left;vertical-align:top}
+  .content th{background:var(--soft);color:var(--brand-700);font-size:13.5px;letter-spacing:.03em;white-space:nowrap}
+  .content tbody tr:nth-child(even) td{background:#fafbfd}
+  .content code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;
+    background:var(--soft);padding:2px 6px;border-radius:5px;color:var(--brand-700);word-break:break-word}
+  .content pre{position:relative;background:var(--code-bg);color:var(--code-ink);padding:16px 18px;
+    border-radius:10px;overflow-x:auto;margin:16px 0;font-size:13.5px;line-height:1.6;box-shadow:var(--shadow)}
+  .content pre code{background:none;padding:0;color:inherit;font-size:13.5px;word-break:normal}
+  .copy-btn{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.22);color:#cfe0f5;font-size:11.5px;padding:4px 10px;
+    border-radius:6px;cursor:pointer;opacity:0;transition:opacity .15s,background .15s}
+  .content pre:hover .copy-btn{opacity:1}
+  .copy-btn:hover{background:rgba(255,255,255,.24)}
+  @media (hover:none){.copy-btn{opacity:1}}
+
+  .back-to-top{position:fixed;bottom:26px;right:26px;width:46px;height:46px;border-radius:50%;border:0;
+    background:var(--brand);color:#fff;font-size:19px;cursor:pointer;box-shadow:var(--shadow-lg);
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+  .back-to-top.show{opacity:1;pointer-events:auto}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;box-shadow:none}
+    nav.toc{position:fixed;top:0;left:0;width:min(84vw,320px);height:100vh;z-index:45;
+      transform:translateX(-100%);transition:transform .26s ease;box-shadow:var(--shadow-lg)}
+    nav.toc.open{transform:translateX(0)}
+    .hamburger{display:flex}
+    .wrap{padding:26px 18px 110px;max-width:100%}
+    .topbar{padding:12px 16px;gap:10px}
+    .topbar .field span{display:none}
+    .content table{font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card" autocomplete="off" novalidate>
+    <div class="mark">ML</div>
+    <h1>My Learning</h1>
+    <p class="sub">Personal knowledge base &mdash; sign in to continue</p>
+    <label for="username">Username</label>
+    <input id="username" type="text" autocomplete="username" spellcheck="false" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <div id="loginError" class="login-error" hidden>Incorrect username or password.</div>
+    <button type="submit" class="btn-primary">Sign in</button>
+  </form>
+</div>
+
+<div id="appScreen" class="layout" hidden>
+  <nav class="toc" id="sidenav" aria-label="Topic navigation">
+    <div class="nav-brand">
+      <div class="mark">ML</div>
+      <div>
+        <div class="tt">My Learning</div>
+        <div class="st">Knowledge Base</div>
+      </div>
+    </div>
+    <div class="nav-subject" id="navSubject">Contents</div>
+    <div class="nav-search">
+      <input type="text" id="navFilter" placeholder="Filter topics&hellip;" aria-label="Filter topics">
+    </div>
+    <div class="toc-list" id="tocList"></div>
+    <div class="nav-foot">
+      <span class="who" id="who"></span>
+      <button type="button" class="btn-ghost" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <header class="topbar">
+      <button type="button" class="hamburger" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <label class="field" for="subjectSelect"><span>Subject</span>
+        <select id="subjectSelect">
+          <option value="">Select a subject&hellip;</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="wrap">
+      <div id="welcome" class="welcome">
+        <h2>Welcome to My Learning</h2>
+        <p>Pick a subject from the <span class="kbd">Subject</span> dropdown above to load its notes.</p>
+      </div>
+      <article id="content" class="content" hidden></article>
+    </div>
+
+    <button type="button" class="back-to-top" id="topBtn" aria-label="Back to top">&uarr;</button>
+  </main>
+</div>
+
+<script src="assets/marked.min.js"></script>
+<script src="subjects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
