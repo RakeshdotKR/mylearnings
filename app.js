@@ -72,6 +72,12 @@
     tocHeadings = [];
     navSubject.textContent = "Contents";
     document.title = "My Learning";
+    var msg = $("welcomeMsg");
+    if (msg) {
+      msg.innerHTML = subjects.length
+        ? 'Pick a subject from the <span class="kbd">Subject</span> dropdown above to load its notes.'
+        : "No subjects found &mdash; add <code>.md</code> files to the <code>subjects/</code> folder and run <code>build-subjects.ps1</code>.";
+    }
   }
 
   function logout() {
@@ -141,7 +147,7 @@
     closeNav();
     window.scrollTo(0, 0);
 
-    fetch(s.file, { cache: "no-cache" })
+    fetch(encodeURI(s.file), { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.text();
