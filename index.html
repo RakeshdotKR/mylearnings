@@ -224,7 +224,20 @@
 </div>
 
 <script src="assets/marked.min.js"></script>
-<script src="subjects.js"></script>
-<script src="app.js"></script>
+<script>
+  (function () {
+    var cb = "?v=" + Date.now();
+    var files = ["subjects.js", "app.js"];
+    function load(i) {
+      if (i >= files.length) return;
+      var s = document.createElement("script");
+      s.src = files[i] + cb;
+      s.onload = function () { load(i + 1); };
+      s.onerror = function () { load(i + 1); };
+      document.body.appendChild(s);
+    }
+    load(0);
+  })();
+</script>
 </body>
 </html>

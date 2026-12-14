@@ -160,9 +160,12 @@
         if (currentId !== id) return;
         tocList.innerHTML = "";
         tocHeadings = [];
+        var url = new URL(encodeURI(s.file), location.href).href;
         content.className = "content state err";
         content.innerHTML = 'Could not load <code>' + escapeHtml(s.file) +
-          "</code>. Check that the file exists in the repository and the site is published.";
+          "</code> (requested " + escapeHtml(url) +
+          "). Check that the file exists in the repository and the site is published. " +
+          'If it exists, do a hard refresh (Ctrl+F5) to clear a cached copy.';
       });
   }
 
